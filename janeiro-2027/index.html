@@ -186,10 +186,37 @@ section.page:after{min-width:34px;text-align:center;padding:5px 8px 0}
   }
 </style>
 <link href="https://sibforms.com/forms/end-form/build/sib-styles.css" rel="stylesheet"/>
+<style>
+
+/* Correção de legibilidade do campo de e-mail em celulares */
+#sib-container input#EMAIL,
+#sib-container input.input,
+#sib-container .entry__field input {
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
+  caret-color: #202020 !important;
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+  font-family: Helvetica, Arial, sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+}
+#sib-container input#EMAIL::placeholder,
+#sib-container input.input::placeholder {
+  color: #7a7a7a !important;
+  -webkit-text-fill-color: #7a7a7a !important;
+  opacity: 1 !important;
+}
+#sib-container .entry__field {
+  background: #ffffff !important;
+}
+
+</style>
 <style>.subscribe .sib-form{background:transparent!important;text-align:left!important;padding:0!important}.subscribe .sib-form form{display:block!important;grid-template-columns:none!important;gap:0!important;margin:0!important}.subscribe .sib-form input{font:inherit}.subscribe .sib-form button{width:auto;max-width:100%;white-space:normal}</style>
 </head><body>
 <header><div class="brand">MOSAICO</div><p>Revista de Cultura, Arte e Literatura</p><div class="meta">ANO 1  •  EDIÇÃO Nº 3  •  JANEIRO DE 2027</div></header>
-<div class="toolbar"><span><strong>Prévia editorial navegável</strong> · versão de trabalho, não final</span><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
+<div class="toolbar"><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
 <div class="layout">
 <nav><h2>Nesta edição</h2><a href="#capa">Capa</a><a href="#editorial">Editorial</a><a href="#ensaio">Ensaio · Cultura em 2027</a><a href="#entrevista">Entrevista — Oscar Nestarez</a><a href="#vozes">Vozes da literatura</a><a href="#leituras">Duas leituras</a><a href="#portras">Por trás das palavras</a><a href="#cinema">Cinema</a><a href="#alemdatela">Além da tela</a><a href="#musica">Música</a><a href="#discos">Discos que contam histórias</a><a href="#teatro">Teatro</a><a href="#artemovimento">Arte em movimento</a><a href="#pantone">Pantone 2027</a><a href="#tendencias">Tendências 2027</a><a href="#mosaico-revela">Mosaico Revela</a><a href="#agenda-descobertas">Agenda cultural</a><a href="#inscricao">Receba a Mosaico</a></nav>
 <main>
