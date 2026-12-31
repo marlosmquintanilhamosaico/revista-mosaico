@@ -130,6 +130,10 @@ section.page:after{min-width:34px;text-align:center;padding:5px 8px 0}
 
 /* Navegação de retorno ao sumário */
 .back-to-sumario{display:flex;justify-content:flex-end;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.font-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.font-controls span{font-weight:700;margin-right:4px}
+.font-controls button{min-width:38px}
+@media(max-width:700px){.back-to-sumario{justify-content:flex-start;margin-top:22px;padding-top:12px}.font-controls{width:100%}.toolbar{align-items:flex-start}.toolbar>button{margin-left:auto}}
 .back-to-sumario-link{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--ink);border-radius:2px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;font-weight:700;line-height:1.3;transition:background .2s ease,color .2s ease}
 .back-to-sumario-link:hover,.back-to-sumario-link:focus-visible{background:var(--yellow);color:var(--ink);outline-offset:3px}
 @media print{.back-to-sumario{display:none}}
@@ -222,7 +226,7 @@ section.page:after{min-width:34px;text-align:center;padding:5px 8px 0}
 <style>.subscribe .sib-form{background:transparent!important;text-align:left!important;padding:0!important}.subscribe .sib-form form{display:block!important;grid-template-columns:none!important;gap:0!important;margin:0!important}.subscribe .sib-form input{font:inherit}.subscribe .sib-form button{width:auto;max-width:100%;white-space:normal}</style>
 </head><body>
 <header id="inicio" tabindex="-1"><div class="brand">MOSAICO</div><p>Revista de Cultura, Arte e Literatura</p><div class="meta">ANO 1  •  EDIÇÃO Nº 3  •  JANEIRO DE 2027</div></header>
-<div class="toolbar"><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
+<div class="toolbar"><div class="font-controls" role="group" aria-label="Ajustar tamanho da fonte"><span>Tamanho da fonte</span><button type="button" id="font-decrease" aria-label="Diminuir fonte" title="Diminuir fonte">A−</button><button type="button" id="font-increase" aria-label="Aumentar fonte" title="Aumentar fonte">A+</button><button type="button" id="font-reset" aria-label="Restaurar tamanho da fonte" title="Restaurar tamanho">A</button></div><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
 <div class="layout">
 <nav id="sumario" tabindex="-1"><h2>Nesta edição</h2><a href="#capa">Capa</a><a href="#editorial">Editorial</a><a href="#ensaio">Ensaio · Cultura em 2027</a><a href="#entrevista">Entrevista — Oscar Nestarez</a><a href="#vozes">Vozes da literatura</a><a href="#leituras">Duas leituras</a><a href="#portras">Por trás das palavras</a><a href="#cinema">Cinema</a><a href="#alemdatela">Além da tela</a><a href="#musica">Música</a><a href="#discos">Discos que contam histórias</a><a href="#teatro">Teatro</a><a href="#artemovimento">Arte em movimento</a><a href="#pantone">Pantone 2027</a><a href="#tendencias">Tendências 2027</a><a href="#mosaico-revela">Mosaico Revela</a><a href="#agenda-descobertas">Agenda cultural</a><a href="#inscricao">Receba a Mosaico</a></nav>
 <main>
@@ -557,4 +561,16 @@ html body #sib-container input#EMAIL::placeholder {
   opacity: 1 !important;
 }
 </style>
+
+<script id="mosaico-font-controls">
+(function(){
+  const content = document.querySelector('main');
+  if (!content) return;
+  let size = 17;
+  const apply = () => { content.style.fontSize = size + 'px'; };
+  document.getElementById('font-increase')?.addEventListener('click', function(){ size = Math.min(25, size + 2); apply(); });
+  document.getElementById('font-decrease')?.addEventListener('click', function(){ size = Math.max(14, size - 2); apply(); });
+  document.getElementById('font-reset')?.addEventListener('click', function(){ size = 17; apply(); });
+})();
+</script>
 </body></html>
