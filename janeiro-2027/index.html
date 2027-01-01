@@ -138,7 +138,30 @@ section.page:after{min-width:34px;text-align:center;padding:5px 8px 0}
   }
 </style>
 <link href="https://sibforms.com/forms/end-form/build/sib-styles.css" rel="stylesheet"/>
-<style>.subscribe .sib-form{background:transparent!important;text-align:left!important;padding:0!important}.subscribe .sib-form form{display:block!important;grid-template-columns:none!important;gap:0!important;margin:0!important}.subscribe .sib-form input{font:inherit}.subscribe .sib-form button{width:auto;max-width:100%;white-space:normal}</style>
+<style>.subscribe .sib-form{background:transparent!important;text-align:left!important;padding:0!important}.subscribe .sib-form form{display:block!important;grid-template-columns:none!important;gap:0!important;margin:0!important}.subscribe .sib-form input{font:inherit}.subscribe .sib-form button{width:auto;max-width:100%;white-space:normal}
+/* Correção de contraste do campo de e-mail da Brevo */
+.subscribe #sib-container input#EMAIL,
+.subscribe #sib-container input.input {
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
+  caret-color: #202020 !important;
+  background-color: #ffffff !important;
+  opacity: 1 !important;
+}
+.subscribe #sib-container input#EMAIL::placeholder,
+.subscribe #sib-container input.input::placeholder {
+  color: #68727d !important;
+  -webkit-text-fill-color: #68727d !important;
+  opacity: 1 !important;
+}
+.subscribe #sib-container input#EMAIL:focus,
+.subscribe #sib-container input.input:focus {
+  color: #202020 !important;
+  -webkit-text-fill-color: #202020 !important;
+  background-color: #ffffff !important;
+  outline-color: #159f8b !important;
+}
+</style>
 </head><body>
 <header><div class="brand">MOSAICO</div><p>Revista de Cultura, Arte e Literatura</p><div class="meta">ANO 1  •  EDIÇÃO Nº 3  •  JANEIRO DE 2027</div></header>
 <div class="toolbar"><button onclick="window.print()">Imprimir / salvar em PDF</button></div>
